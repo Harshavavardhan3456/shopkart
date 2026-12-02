@@ -1,0 +1,38 @@
+
+package shopkart.service;
+
+import org.springframework.stereotype.Service;
+import shopkart.entity.Product;
+import shopkart.repository.ProductRepository;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+
+    private final ProductRepository productRepository;
+
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    // Get all products
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+
+    // Get product by ID
+    public Product getProductById(Long id) {
+        return productRepository.findById(id).orElse(null);
+    }
+
+    // Add or update product
+    public Product saveProduct(Product product) {
+        return productRepository.save(product);
+    }
+
+    // Delete product by ID
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
+}
