@@ -2,6 +2,8 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081';
+
 function App() {
   const [orders, setOrders] = useState([]);
   const [products, setProducts] = useState([]);
@@ -14,9 +16,9 @@ function App() {
   const [address, setAddress] = useState('');
   const [orderPlaced, setOrderPlaced] = useState(false);
 
-  // Fetch products from MySQL through Spring Boot
+  // Fetch products
   useEffect(() => {
-    fetch('http://localhost:8081/api/products')
+    fetch(`${API_BASE_URL}/api/products`)
       .then(response => {
         if (!response.ok) throw new Error('Products fetch failed');
         return response.json();
@@ -27,8 +29,11 @@ function App() {
 
   // Fetch orders
   useEffect(() => {
-    fetch('http://localhost:8081/api/orders')
-      .then(response => response.json())
+    fetch(`${API_BASE_URL}/api/orders`)
+      .then(response => {
+        if (!response.ok) throw new Error('Orders fetch failed');
+        return response.json();
+      })
       .then(data => setOrders(data))
       .catch(error => console.error('Order Error:', error));
   }, []);
@@ -106,7 +111,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('http://localhost:8081/api/orders', {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
